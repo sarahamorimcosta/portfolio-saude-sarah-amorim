@@ -229,17 +229,54 @@ footer .wrap.credit{display:block;margin-top:28px;padding-top:22px;border-top:1p
 .js .wa-float.on:hover{transform:scale(1.06)}
 @media (prefers-reduced-motion: reduce){ .js .wa-float{transform:none} }
 
-/* Atendimento: movimentos lentos e calmos */
-.paciente-braco{transform-box:view-box;transform-origin:1008px 326px;animation:espelho 7s ease-in-out infinite}
-@keyframes espelho{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
-.paciente-cabeca{transform-box:view-box;transform-origin:974px 268px;animation:cabeca 7s ease-in-out infinite}
-@keyframes cabeca{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
-.dra-braco{transform-box:view-box;transform-origin:1130px 230px;animation:gesto 7s ease-in-out infinite -1.5s}
-@keyframes gesto{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
-.dra-cabeca{transform-box:view-box;transform-origin:1150px 210px;animation:aceno 7s ease-in-out infinite -3s}
-@keyframes aceno{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
-.faisca{transform-box:fill-box;transform-origin:center;animation:faisca 3.6s ease-in-out infinite;opacity:0}
-.faisca.f2{animation-delay:-1.2s}
-.faisca.f3{animation-delay:-2.4s}
-@keyframes faisca{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
-@media (prefers-reduced-motion: reduce){ .faisca{opacity:.8} }
+/* Atendimento: uma pequena história em 8 s.
+   A paciente levanta o espelho, se vê e abre um sorriso; surgem brilhos e corações; a dra. faz o gesto e acena. */
+.paciente-braco{transform-box:view-box;transform-origin:988px 292px;animation:espelho 8s ease-in-out infinite}
+@keyframes espelho{0%,6%{transform:rotate(30deg)}22%,72%{transform:rotate(0)}88%,100%{transform:rotate(30deg)}}
+.paciente-cabeca{transform-box:view-box;transform-origin:974px 268px;animation:cabeca 8s ease-in-out infinite}
+@keyframes cabeca{0%,14%{transform:rotate(-3deg)}28%,40%{transform:rotate(4deg)}48%{transform:rotate(1deg)}56%,70%{transform:rotate(5deg)}86%,100%{transform:rotate(-3deg)}}
+.sorriso-b{opacity:0;animation:sorrisoB 8s ease-in-out infinite}
+.sorriso-a{animation:sorrisoA 8s ease-in-out infinite}
+@keyframes sorrisoB{0%,26%{opacity:0}32%,72%{opacity:1}80%,100%{opacity:0}}
+@keyframes sorrisoA{0%,26%{opacity:1}32%,72%{opacity:0}80%,100%{opacity:1}}
+.bochecha{opacity:.45;animation:bochecha 8s ease-in-out infinite}
+@keyframes bochecha{0%,24%{opacity:.4}34%,70%{opacity:.85}82%,100%{opacity:.4}}
+.reflexo-mao{transform-box:fill-box;transform-origin:center;opacity:0;animation:reflexo 8s ease-in-out infinite}
+@keyframes reflexo{0%,24%{opacity:0;transform:scale(.3) rotate(0)}32%{opacity:1;transform:scale(1.2) rotate(45deg)}42%,100%{opacity:0;transform:scale(.3) rotate(90deg)}}
+.dra-braco{transform-box:view-box;transform-origin:1130px 230px;animation:gesto 8s ease-in-out infinite}
+@keyframes gesto{0%,18%{transform:rotate(-16deg)}32%,46%{transform:rotate(2deg)}54%{transform:rotate(-3deg)}62%,70%{transform:rotate(2deg)}86%,100%{transform:rotate(-16deg)}}
+.dra-cabeca{transform-box:view-box;transform-origin:1150px 210px;animation:aceno 8s ease-in-out infinite}
+@keyframes aceno{0%,30%{transform:rotate(0)}36%{transform:rotate(-6deg)}42%{transform:rotate(0)}48%{transform:rotate(-6deg)}54%,100%{transform:rotate(0)}}
+.faisca{transform-box:fill-box;transform-origin:center;opacity:0;animation:faisca 8s ease-in-out infinite}
+.faisca.f2{animation-delay:.5s}
+.faisca.f3{animation-delay:1s}
+@keyframes faisca{0%,28%{opacity:0;transform:scale(.2) rotate(0)}36%{opacity:1;transform:scale(1.25) rotate(45deg)}46%{opacity:.8;transform:scale(.9) rotate(70deg)}60%,100%{opacity:0;transform:scale(.2) rotate(120deg)}}
+.coracao{transform-box:fill-box;transform-origin:center;opacity:0;animation:coracao 8s ease-out infinite}
+.coracao.c2{animation-delay:.6s}
+.coracao.c3{animation-delay:1.2s}
+@keyframes coracao{0%,30%{opacity:0;transform:translateY(8px) scale(.5)}38%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:0;transform:translateY(-46px) scale(.9)}100%{opacity:0}}
+.nuvem{animation:nuvem 34s linear infinite}
+.nuvem.n2{animation-duration:46s;animation-delay:-20s}
+.nuvem.n3{animation-duration:40s;animation-delay:-8s}
+@keyframes nuvem{from{transform:translateX(0)}to{transform:translateX(380px)}}
+.sway{animation-duration:6s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.mote{animation-duration:9s}
+
+/* Projetos: os desenhos também se mexem */
+.m-folha{transform-box:fill-box;transform-origin:center bottom;animation:mfolha 5s ease-in-out infinite}
+.m-folha.m2{animation-delay:-2.5s}
+@keyframes mfolha{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.m-dente{transform-box:fill-box;transform-origin:center;animation:mdente 4s ease-in-out infinite}
+@keyframes mdente{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.m-brilho{transform-box:fill-box;transform-origin:center;animation:mbrilho 2.6s ease-in-out infinite}
+.m-brilho.b2{animation-delay:-1.3s}
+@keyframes mbrilho{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.m-anel{transform-box:fill-box;transform-origin:center;animation:orbit 18s linear infinite}
+.m-ponto{transform-box:fill-box;transform-origin:center;animation:mponto 3s ease-in-out infinite}
+@keyframes mponto{0%,100%{transform:scale(1)}50%{transform:scale(1.8)}}
+
+@media (prefers-reduced-motion: reduce){
+  .faisca,.reflexo-mao{opacity:.85}
+  .coracao{opacity:0}
+}
