@@ -207,7 +207,7 @@ footer .wrap.credit{display:block;margin-top:28px;padding-top:22px;border-top:1p
   .hero{padding-top:112px}
   .hero p.lead{font-size:16.5px}
   .hero-ctas .btn{flex:1 1 100%}
-  .scene{height:auto;aspect-ratio:744/480;margin-top:28px}
+  .scene{height:auto;aspect-ratio:400/312;margin-top:28px}
   .steps{grid-template-columns:1fr}
   .plan{padding:36px 22px 26px}
   .cta{padding:84px 0}
@@ -228,3 +228,18 @@ footer .wrap.credit{display:block;margin-top:28px;padding-top:22px;border-top:1p
 .js .wa-float.on{opacity:1;transform:none;pointer-events:auto}
 .js .wa-float.on:hover{transform:scale(1.06)}
 @media (prefers-reduced-motion: reduce){ .js .wa-float{transform:none} }
+
+/* Atendimento: movimentos lentos e calmos */
+.paciente-braco{transform-box:view-box;transform-origin:1008px 326px;animation:espelho 7s ease-in-out infinite}
+@keyframes espelho{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+.paciente-cabeca{transform-box:view-box;transform-origin:974px 268px;animation:cabeca 7s ease-in-out infinite}
+@keyframes cabeca{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+.dra-braco{transform-box:view-box;transform-origin:1130px 230px;animation:gesto 7s ease-in-out infinite -1.5s}
+@keyframes gesto{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+.dra-cabeca{transform-box:view-box;transform-origin:1150px 210px;animation:aceno 7s ease-in-out infinite -3s}
+@keyframes aceno{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+.faisca{transform-box:fill-box;transform-origin:center;animation:faisca 3.6s ease-in-out infinite;opacity:0}
+.faisca.f2{animation-delay:-1.2s}
+.faisca.f3{animation-delay:-2.4s}
+@keyframes faisca{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){ .faisca{opacity:.8} }
